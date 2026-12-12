@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Rancho del Marisco</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="tienda centrado">
+  <main class="caja">
+    <h1>Rancho del Marisco</h1>
+    <p class="sub">Inicia sesión para continuar</p>
+    <div id="mensaje"></div>
+    <form id="form-login">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" required autocomplete="username">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" required autocomplete="current-password">
+      <button class="btn" type="submit">Iniciar sesión</button>
+    </form>
+    <p class="enlace"><a href="/paginas/recuperar-clave.html">¿Olvidaste tu contraseña?</a> · <a href="/paginas/registro.html">Crear una cuenta</a></p>
+    <p class="pista">Cuentas de prueba (clave <strong>Demo1234</strong>): usuario.demo@rancho.test · admin.demo@rancho.test · asistente.demo@rancho.test</p>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

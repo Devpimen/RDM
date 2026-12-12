@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi carrito | Rancho del Marisco</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="tienda">
+  <header class="barra">
+    <span class="marca">Rancho del Marisco</span>
+    <nav>
+      <a href="/paginas/catalogo.html">Catálogo</a>
+      <a href="/paginas/carrito.html">Carrito</a>
+      <a href="/paginas/mis-pedidos.html">Mis pedidos</a>
+      <span id="nombre-usuario"></span>
+      <a href="#" id="salir">Salir</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Mi carrito</h1>
+    <div id="mensaje"></div>
+    <div id="contenido"></div>
+    <form id="form-pedido" hidden>
+      <h2>Dirección de entrega</h2>
+      <div class="dos">
+        <div><label for="distrito">Distrito</label><select id="distrito" required><option value="">Selecciona un distrito</option></select></div>
+        <div><label for="corregimiento">Corregimiento</label><select id="corregimiento" required disabled><option value="">Primero elige el distrito</option></select></div>
+        <div><label for="calle">Calle</label><input id="calle" required maxlength="100" placeholder="Ej: Calle 27A, Av. Central"></div>
+        <div><label for="casa">Casa / apartamento</label><input id="casa" maxlength="30"></div>
+      </div>
+      <label for="observaciones">Observaciones (opcional)</label>
+      <textarea id="observaciones" rows="2" maxlength="500" placeholder="Ej: sin ají picante"></textarea>
+      <p class="pista">El pago es contra entrega. El costo de envío lo confirma el negocio al aceptar tu pedido.</p>
+      <button class="btn" type="submit">Realizar pedido</button>
+    </form>
+  </main>
+  <script>
+    // Distrito -> corregimientos (Panamá Oeste). Va aquí, dentro de la página, para que no dependa de otro archivo.
+    // Si agregas zonas, cámbialas también en services/pedidos/src/config/zonas.js.
+    (function () {
+      var ZONAS = {
+        "Arraiján": [
+          "Arraiján",
+          "Burunga",
+          "Cerro Silvestre",
+          "Juan Demóstenes Arosemena",
+          "Nuevo Emperador",
+          "Santa Clara",
+          "Vacamonte",
+          "Veracruz",
+          "Vista Alegre"
+        ],
+        "Capira": [
+          "Capira",
+          "Caimito",
+          "Campana",
+          "Cermeño",
+          "Cirí de Los Sotos",
+          "Cirí Grande",
+          "El Cacao",
+          "La Trinidad",
+          "Las Ollas Arriba",
+          "Lídice",
+          "Santa Rosa",
+          "Villa Carmen",
+          "Villa Rosario"
+        ],
+        "Chame": [
+          "Chame",
+          "Bejuco",
+          "Buenos Aires",
+          "Cabuya",
+          "Chicá",
+          "El Líbano",
+          "Las Lajas",
+          "Nueva Gorgona",
+          "Punta Chame",
+          "Sajalices",
+          "Sorá"
+        ],
+        "La Chorrera": [
+          "La Chorrera",
+          "Barrio Balboa",
+          "Barrio Colón",
+          "Amador",
+          "Arosemena",
+          "El Arado",
+          "El Coco",
+          "Feuillet",
+          "Guadalupe",
+          "Herrera",
+          "Hurtado",
+          "Iturralde",
+          "La Represa",
+          "Los Díaz",
+          "Mendoza",
+          "Obaldía",
+          "Playa Leona",
+          "Puerto Caimito",
+          "Santa Rita"
+        ],
+        "San Carlos": [
+          "San Carlos",
+          "El Espino",
+          "El Higo",
+          "Guayabito",
+          "La Ermita",
+          "La Laguna",
+          "Las Uvas",
+          "Los Llanitos",
+          "San José"
+        ]
+      };
+      var d = document.getElementById('distrito'), c = document.getElementById('corregimiento');
+      Object.keys(ZONAS).forEach(function (n) { d.add(new Option(n, n)); });
+      d.addEventListener('change', function () {
+        var lista = ZONAS[d.value] || [];
+        c.length = 0;
+        c.add(new Option(lista.length ? 'Selecciona un corregimiento' : 'Primero elige el distrito', ''));
+        lista.forEach(function (n) { c.add(new Option(n, n)); });
+        c.disabled = lista.length === 0;
+      });
+    })();
+  </script>
+  <script type="module" src="/js/carrito.js"></script>
+</body>
+</html>

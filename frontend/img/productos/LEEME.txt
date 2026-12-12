@@ -1,0 +1,6 @@
+Foto de cada producto = id del producto como nombre (id_producto de la tabla producto):
+  1.jpg -> Cóctel de camarón con galletas
+  2.jpg -> Combo ceviche con 2 cervezas
+  3.jpg -> Cóctel de camarón en copa
+  4.jpg -> Ceviche en vasitos
+Si falta una foto se muestra img/sin-imagen.svg. Después de cambiar fotos: docker compose up -d --build gateway

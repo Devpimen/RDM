@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos — Panel administrativo</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <nav class="lateral">
+    <div class="marca">Rancho del<br>Marisco</div>
+    <div class="sub">PANEL ADMINISTRATIVO</div>
+    <a href="/paginas/admin/menu.html">Menú Principal</a>
+    <a href="/paginas/admin/pedidos.html" class="activo">Pedidos</a>
+    <a href="/paginas/admin/entregas.html">Entregas</a>
+    <span id="nombre-usuario" class="quien"></span>
+    <a href="#" id="salir">Cerrar sesión</a>
+    <!-- Insumos, Reportes y Productos quedan fuera de los 4 casos de uso: no se muestran. -->
+  </nav>
+
+  <main class="contenido">
+    <h1>Pedidos</h1>
+    <p class="descripcion">Consulta los pedidos realizados, permitiendo filtrar por estado y realizar confirmaciones, reprogramar fecha o rechazar pedido.</p>
+    <div id="mensaje"></div>
+
+    <div class="pestanas" id="pestanas">
+      <button data-estado="todos" class="activa">Todos <span id="c-todos">0</span></button>
+      <button data-estado="pendiente">Pendientes <span id="c-pendiente">0</span></button>
+      <button data-estado="confirmado">Confirmados <span id="c-confirmado">0</span></button>
+      <button data-estado="rechazado">Rechazados <span id="c-rechazado">0</span></button>
+    </div>
+
+    <div class="paneles">
+      <div id="lista"></div>
+      <section id="detalle"><p class="vacio">Selecciona un pedido para ver su detalle.</p></section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/pedidos-admin.js"></script>
+</body>
+</html>

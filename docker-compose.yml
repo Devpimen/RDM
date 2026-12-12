@@ -1,0 +1,88 @@
+# Levanta todo el sistema con: docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Se ejecutan solo la primera vez que se crea el volumen:
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # crea las 3 bases
+      - ./db/schemas:/schemas:ro                   # tablas y datos de cada base
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  auth:
+    build: ./services/auth
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/auth_db
+      JWT_SECRET: ${JWT_SECRET}
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/api/auth/salud"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pedidos:
+    build: ./services/pedidos
+    environment:
+      PORT: 3002
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/pedidos_db
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_URL: http://auth:3001           # para pedir los datos del usuario
+      ENTREGAS_URL: http://entregas:3003   # para leer/cambiar dirección y fecha de entrega
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3002/api/pedidos/salud"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  entregas:
+    build: ./services/entregas
+    environment:
+      PORT: 3003
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/entregas_db
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3003/api/entregas/salud"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  gateway:            # Nginx: sirve el frontend y reenvía /api a cada servicio
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    depends_on:
+      auth:
+        condition: service_healthy
+      pedidos:
+        condition: service_healthy
+      entregas:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  mailpit:            # atrapa los correos de recuperación de contraseña (solo desarrollo)
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"   # bandeja en http://localhost:8025
+
+volumes:
+  pgdata:

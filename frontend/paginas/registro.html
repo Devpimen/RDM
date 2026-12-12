@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | Rancho del Marisco</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="tienda centrado">
+  <main class="caja">
+    <h1>Crear cuenta</h1>
+    <p class="sub">Regístrate para hacer tus pedidos de ceviches y cócteles.</p>
+    <div id="mensaje"></div>
+    <form id="form-registro">
+      <div class="dos">
+        <div><label for="nombre">Nombre</label><input id="nombre" required maxlength="100" autocomplete="given-name"></div>
+        <div><label for="apellido">Apellido</label><input id="apellido" required maxlength="100" autocomplete="family-name"></div>
+      </div>
+      <label for="fecha">Fecha de nacimiento</label>
+      <input id="fecha" type="date" required autocomplete="bday">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" type="tel" required pattern="[0-9+\-\s]{7,20}" title="Solo números, entre 7 y 20 caracteres" placeholder="6000-0000" autocomplete="tel">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" required autocomplete="email">
+      <label for="clave">Contraseña (mínimo 8 caracteres, con letras y números)</label>
+      <input id="clave" type="password" required minlength="8" autocomplete="new-password">
+      <label for="clave2">Repite la contraseña</label>
+      <input id="clave2" type="password" required minlength="8" autocomplete="new-password">
+      <button class="btn" type="submit">Crear cuenta</button>
+    </form>
+    <p class="enlace">¿Ya tienes cuenta? <a href="/paginas/login.html">Iniciar sesión</a></p>
+  </main>
+  <script type="module" src="/js/registro.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña | Rancho del Marisco</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="tienda centrado">
+  <main class="caja">
+    <h1>Recuperar contraseña</h1>
+    <p class="sub">Te enviaremos un código de 6 dígitos al correo.</p>
+    <div id="mensaje"></div>
+    <form id="form-correo">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" required>
+      <button class="btn" type="submit">Enviar código</button>
+    </form>
+    <form id="form-codigo" hidden>
+      <label for="codigo">Código de 6 dígitos</label>
+      <input id="codigo" inputmode="numeric" pattern="\d{6}" maxlength="6" required>
+      <label for="clave-nueva">Contraseña nueva (mínimo 8 caracteres)</label>
+      <input id="clave-nueva" type="password" minlength="8" required autocomplete="new-password">
+      <button class="btn" type="submit">Cambiar contraseña</button>
+    </form>
+    <p class="enlace"><a href="/paginas/login.html">Volver a iniciar sesión</a></p>
+    <p class="pista">En desarrollo, el correo llega a la bandeja de pruebas: <a href="http://localhost:8025" target="_blank" rel="noopener">http://localhost:8025</a></p>
+  </main>
+  <script type="module" src="/js/recuperar.js"></script>
+</body>
+</html>

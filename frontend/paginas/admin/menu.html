@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú principal — Panel administrativo</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <nav class="lateral">
+    <div class="marca">Rancho del<br>Marisco</div>
+    <div class="sub">PANEL ADMINISTRATIVO</div>
+    <a href="/paginas/admin/menu.html" class="activo">Menú Principal</a>
+    <a href="/paginas/admin/pedidos.html">Pedidos</a>
+    <a href="/paginas/admin/entregas.html">Entregas</a>
+    <span id="nombre-usuario" class="quien"></span>
+    <a href="#" id="salir">Cerrar sesión</a>
+  </nav>
+  <main class="contenido">
+    <h1>Menú principal</h1>
+    <p class="descripcion">Bienvenido al panel administrativo de Rancho del Marisco. Elige una opción.</p>
+    <div class="atajos">
+      <a class="atajo" href="/paginas/admin/pedidos.html"><strong>Pedidos</strong><span>Confirmar, rechazar o reprogramar los pedidos de los usuarios.</span></a>
+      <a class="atajo" href="/paginas/admin/entregas.html"><strong>Entregas</strong><span>Ver las entregas y actualizar su estado.</span></a>
+    </div>
+  </main>
+  <script type="module">
+    import { proteger } from '/js/sesion.js';
+    proteger('admin', 'asistente');
+  </script>
+</body>
+</html>
