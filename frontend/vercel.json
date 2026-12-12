@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/api/auth/:path*",     "destination": "https://rdm-oizx.onrender.com/api/auth/:path*" },
+    { "source": "/api/pedidos/:path*",  "destination": "https://rdm-1-e3ec.onrender.com/api/pedidos/:path*" },
+    { "source": "/api/entregas/:path*", "destination": "https://rdm-entregas.onrender.com/api/entregas/:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
