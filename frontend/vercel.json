@@ -1,8 +1,11 @@
 {
   "rewrites": [
-    { "source": "/api/auth/:path*",     "destination": "https://rdm-oizx.onrender.com/api/auth/:path*" },
-    { "source": "/api/pedidos/:path*",  "destination": "https://rdm-1-e3ec.onrender.com/api/pedidos/:path*" },
-    { "source": "/api/entregas/:path*", "destination": "https://rdm-entregas.onrender.com/api/entregas/:path*" }
+    { "source": "/api/auth",              "destination": "https://rdm-oizx.onrender.com/api/auth" },
+    { "source": "/api/auth/:path*",       "destination": "https://rdm-oizx.onrender.com/api/auth/:path*" },
+    { "source": "/api/pedidos",           "destination": "https://rdm-1-e3ec.onrender.com/api/pedidos" },
+    { "source": "/api/pedidos/:path*",    "destination": "https://rdm-1-e3ec.onrender.com/api/pedidos/:path*" },
+    { "source": "/api/entregas",          "destination": "https://rdm-entregas.onrender.com/api/entregas" },
+    { "source": "/api/entregas/:path*",   "destination": "https://rdm-entregas.onrender.com/api/entregas/:path*" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
