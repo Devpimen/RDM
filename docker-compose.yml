@@ -79,7 +79,7 @@ services:
     ports:
       - "8080:80"
 
-  mailpit:            # atrapa los correos de recuperación de contraseña (solo desarrollo)
+  mailpit:            # atrapa los correos de recuperación de contraseña (protipo)
     image: axllent/mailpit
     ports:
       - "8025:8025"   # bandeja en http://localhost:8025
