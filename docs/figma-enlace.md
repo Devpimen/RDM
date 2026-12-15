@@ -1,1 +1,1 @@
-Enlace de Figma: [pegar aquí]
+Enlace de Figma: [www.figma.com/design/5QJj0jml8QXXeFMg93E8Kn/App-Admin?node-id=361-2005&amp;t=1qaGRhccmSUsJUj9-1](https://www.figma.com/design/5QJj0jml8QXXeFMg93E8Kn/App-Admin?node-id=361-2005&t=1qaGRhccmSUsJUj9-1)
